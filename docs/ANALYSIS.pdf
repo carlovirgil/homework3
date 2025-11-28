@@ -1,0 +1,20 @@
+# Performance Analysis Report
+
+## Methodology
+We tested 5 algorithms against 3 workloads:
+1. **Workload 1 (Standard):** Mixed burst times.
+2. **Workload 2 (Batch):** All arrive at same time, long bursts.
+3. **Workload 3 (Interactive):** Rapid short bursts mixed with long jobs.
+
+## Results Summary
+
+| Metric | FIFO | SJF | STCF | RR (Q=2) | MLFQ |
+|--------|------|-----|------|----------|------|
+| **Avg Turnaround** | High | Low | Lowest | High | Medium |
+| **Avg Response** | Low | Medium | Low | Lowest | Low |
+| **Fairness** | Low | Low | Low | High | High |
+
+## Conclusion
+- **STCF** provides the best Turnaround Time mathematically.
+- **Round Robin** offers the best Response Time for interactive systems but suffers in Turnaround Time due to context switching overhead.
+- **MLFQ** offers the best compromise for general-purpose operating systems, handling both interactive and batch jobs efficiently.
